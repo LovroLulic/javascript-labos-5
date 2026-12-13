@@ -1,0 +1,14 @@
+<h2>Recepti</h2>
+
+@if (servis.ucitavanje()) {
+  <p>Učitavanje…</p>
+} @else if (servis.greska()) {
+  <div class="alert alert-danger">{{ servis.greska() }}</div>
+} @else {
+  <input class="form-control mb-3" placeholder="Filtriraj po nazivu" [value]="filtar()" (input)="promjenaFiltra($event)" />
+  @for (z of prikaz(); track z.id) {
+    <app-zapis-kartica [zapis]="z" />
+  } @empty {
+    <p>Nema zapisa.</p>
+  }
+}

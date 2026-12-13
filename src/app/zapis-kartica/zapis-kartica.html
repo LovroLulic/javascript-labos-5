@@ -1,0 +1,17 @@
+<div class="card mb-3">
+  <div class="card-body">
+    <h5 class="card-title">
+      {{ zapis().naziv }}
+      @if (zapis().vegetarijanski) {
+        <span class="badge text-bg-success">vegetarijanski</span>
+      }
+    </h5>
+    <p class="card-text"><strong>Sastojci:</strong> {{ zapis().sastojci }}</p>
+    <p class="card-text"><strong>Vrijeme pripreme:</strong> {{ zapis().vrijeme | trajanje }}</p>
+    <p class="card-text text-muted">Autor: {{ zapis().korisnik }}</p>
+    @if (akcije()) {
+      <button type="button" class="btn btn-sm btn-primary me-2" (click)="uredi.emit(zapis())">Uredi</button>
+      <button type="button" class="btn btn-sm btn-danger" (click)="obrisi.emit(zapis())">Obriši</button>
+    }
+  </div>
+</div>

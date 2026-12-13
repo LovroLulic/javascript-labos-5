@@ -1,0 +1,12 @@
+{
+  "rules": {
+    "korisnici": {
+      ".read": true,
+      ".write": true
+    },
+    "zapisi": {
+      ".read": true,
+      ".write": true
+    }
+  }
+}

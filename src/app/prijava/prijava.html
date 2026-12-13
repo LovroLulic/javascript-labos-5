@@ -1,0 +1,25 @@
+<h2>Prijava</h2>
+<form [formRoot]="forma" class="col-md-6">
+  <div class="mb-3">
+    <label class="form-label">Korisničko ime</label>
+    <input class="form-control" [formField]="forma.korisnickoIme" />
+    @if (forma.korisnickoIme().touched() && forma.korisnickoIme().invalid()) {
+      @for (e of forma.korisnickoIme().errors(); track $index) {
+        <div class="text-danger small">{{ e.message }}</div>
+      }
+    }
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Lozinka</label>
+    <input class="form-control" type="password" [formField]="forma.lozinka" />
+    @if (forma.lozinka().touched() && forma.lozinka().invalid()) {
+      @for (e of forma.lozinka().errors(); track $index) {
+        <div class="text-danger small">{{ e.message }}</div>
+      }
+    }
+  </div>
+  @if (greska()) {
+    <div class="alert alert-danger">{{ greska() }}</div>
+  }
+  <button class="btn btn-primary" type="submit" [disabled]="forma().invalid()">Prijavi se</button>
+</form>

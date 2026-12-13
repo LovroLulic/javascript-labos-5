@@ -1,0 +1,18 @@
+<nav class="navbar bg-dark mb-4" data-bs-theme="dark">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/">L5</a>
+    <div class="d-flex gap-3 align-items-center">
+      @if (auth.prijavljen()) {
+        <a class="nav-link text-light" routerLink="/profil">{{ auth.korisnik() }}</a>
+        <button class="btn btn-outline-light btn-sm" type="button" (click)="auth.odjava()">Odjava</button>
+      } @else {
+        <a class="nav-link text-light" routerLink="/prijava">Prijava</a>
+        <a class="nav-link text-light" routerLink="/registracija">Registracija</a>
+      }
+    </div>
+  </div>
+</nav>
+
+<main class="container pb-5">
+  <router-outlet />
+</main>

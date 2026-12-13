@@ -1,0 +1,23 @@
+<h2>Registracija</h2>
+<form [formRoot]="forma" class="col-md-6">
+  @for (p of [
+    { f: forma.email, ime: 'E-mail', tip: 'email' },
+    { f: forma.korisnickoIme, ime: 'Korisničko ime', tip: 'text' },
+    { f: forma.lozinka, ime: 'Lozinka', tip: 'password' },
+    { f: forma.ponovljena, ime: 'Ponovljena lozinka', tip: 'password' },
+  ]; track p.ime) {
+    <div class="mb-3">
+      <label class="form-label">{{ p.ime }}</label>
+      <input class="form-control" [type]="p.tip" [formField]="p.f" />
+      @if (p.f().touched() && p.f().invalid()) {
+        @for (e of p.f().errors(); track $index) {
+          <div class="text-danger small">{{ e.message }}</div>
+        }
+      }
+    </div>
+  }
+  @if (greska()) {
+    <div class="alert alert-danger">{{ greska() }}</div>
+  }
+  <button class="btn btn-primary" type="submit" [disabled]="forma().invalid()">Registriraj se</button>
+</form>

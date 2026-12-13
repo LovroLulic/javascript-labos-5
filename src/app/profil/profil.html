@@ -1,0 +1,49 @@
+<h2>Moji recepti</h2>
+
+<form [formRoot]="forma" class="col-md-6 mb-4">
+  <h5>{{ uredjujem() ? 'Uredi recept' : 'Novi recept' }}</h5>
+  <div class="mb-3">
+    <label class="form-label">Naziv</label>
+    <input class="form-control" [formField]="forma.naziv" />
+    @if (forma.naziv().touched() && forma.naziv().invalid()) {
+      @for (e of forma.naziv().errors(); track $index) { <div class="text-danger small">{{ e.message }}</div> }
+    }
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Sastojci</label>
+    <input class="form-control" [formField]="forma.sastojci" />
+    @if (forma.sastojci().touched() && forma.sastojci().invalid()) {
+      @for (e of forma.sastojci().errors(); track $index) { <div class="text-danger small">{{ e.message }}</div> }
+    }
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Vrijeme pripreme (min)</label>
+    <input class="form-control" type="number" [formField]="forma.vrijeme" />
+    @if (forma.vrijeme().touched() && forma.vrijeme().invalid()) {
+      @for (e of forma.vrijeme().errors(); track $index) { <div class="text-danger small">{{ e.message }}</div> }
+    }
+  </div>
+  <div class="form-check mb-3">
+    <input class="form-check-input" id="veg" type="checkbox" [formField]="forma.vegetarijanski" />
+    <label class="form-check-label" for="veg">Vegetarijanski</label>
+  </div>
+  @if (greska()) {
+    <div class="alert alert-danger">{{ greska() }}</div>
+  }
+  <button class="btn btn-primary me-2" type="submit" [disabled]="forma().invalid()">
+    {{ uredjujem() ? 'Spremi' : 'Dodaj' }}
+  </button>
+  @if (uredjujem()) {
+    <button class="btn btn-secondary" type="button" (click)="otkazi()">Odustani</button>
+  }
+</form>
+
+@if (servis.ucitavanje()) {
+  <p>Učitavanje…</p>
+} @else {
+  @for (z of moji(); track z.id) {
+    <app-zapis-kartica [zapis]="z" [akcije]="true" (uredi)="uredi($event)" (obrisi)="obrisi($event)" />
+  } @empty {
+    <p>Još nemate recepata.</p>
+  }
+}
