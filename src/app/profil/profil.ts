@@ -63,7 +63,7 @@ export class Profil {
       sastojci: z.sastojci,
       vrijeme: z.vrijeme,
       vegetarijanski: z.vegetarijanski,
-      napomena: z.napomena ?? ''
+      napomena: z.napomena ?? ''    
     });
   }
 

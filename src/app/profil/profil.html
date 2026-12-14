@@ -27,6 +27,13 @@
     <input class="form-check-input" id="veg" type="checkbox" [formField]="forma.vegetarijanski" />
     <label class="form-check-label" for="veg">Vegetarijanski</label>
   </div>
+  <div class="mb-3">
+    <label class="form-label">Napomena</label>
+    <input class="form-control" [formField]="forma.napomena" />
+    @if (forma.napomena().invalid()) {
+      @for (e of forma.napomena().errors(); track $index) { <div class="text-danger small">{{ e.message }}</div> }
+    }
+  </div>
   @if (greska()) {
     <div class="alert alert-danger">{{ greska() }}</div>
   }
