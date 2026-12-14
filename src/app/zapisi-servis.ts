@@ -14,7 +14,6 @@ export class ZapisiServis {
   readonly greska = signal<string | null>(null);
   private ucitano = false;
 
-  // GET svih zapisa, samo jednom (Popis i Profil dijele isti signal)
   ucitaj() {
     if (this.ucitano) return;
     this.ucitano = true;
