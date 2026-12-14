@@ -18,10 +18,12 @@ export class ZapisiServis {
   ucitaj() {
     if (this.ucitano) return;
     this.ucitano = true;
+    this.ucitavanje.set(true);
     this.http.get<Record<string, Omit<Zapis, 'id'>> | null>(`${API}/zapisi.json`).subscribe({
       next: (obj) => {
         this._zapisi.set(izObjekta(obj));
         this.ucitavanje.set(false);
+        this.greska.set(null);
       },
       error: () => {
         this.greska.set('Zapisi se nisu mogli učitati.');

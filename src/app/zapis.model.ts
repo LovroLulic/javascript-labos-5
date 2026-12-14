@@ -5,6 +5,7 @@ export interface Zapis {
   sastojci: string;
   vrijeme: number; // minute
   vegetarijanski: boolean;
+  napomena?: string;
   korisnik: string; // korisničko ime autora
 }
 

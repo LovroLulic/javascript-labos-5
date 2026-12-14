@@ -1,11 +1,11 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { form, FormField, FormRoot, min, minLength, required } from '@angular/forms/signals';
+import { form, FormField, FormRoot, min, minLength, maxLength, required } from '@angular/forms/signals';
 import { AuthServis } from '../auth-servis';
 import { Zapis } from '../zapis.model';
 import { ZapisiServis } from '../zapisi-servis';
 import { ZapisKartica } from '../zapis-kartica/zapis-kartica';
 
-const PRAZNO = { naziv: '', sastojci: '', vrijeme: 1, vegetarijanski: false };
+const PRAZNO = { naziv: '', sastojci: '', vrijeme: 1, vegetarijanski: false , napomena: ''};
 
 @Component({
   selector: 'app-profil',
@@ -17,7 +17,6 @@ export class Profil {
   protected readonly servis = inject(ZapisiServis);
   protected readonly greska = signal<string | null>(null);
 
-  // id zapisa koji se uređuje; null = novi zapis
   protected readonly uredjujem = signal<string | null>(null);
 
   protected readonly moji = computed(() =>
@@ -33,6 +32,7 @@ export class Profil {
       minLength(polja.naziv, 3, { message: 'Barem 3 znaka.' });
       required(polja.sastojci, { message: 'Sastojci su obavezni.' });
       min(polja.vrijeme, 1, { message: 'Barem 1 minuta.' });
+      maxLength(polja.napomena, 200, { message: 'Najviše 200 znakova.' });
     },
     {
       submission: {
@@ -63,6 +63,7 @@ export class Profil {
       sastojci: z.sastojci,
       vrijeme: z.vrijeme,
       vegetarijanski: z.vegetarijanski,
+      napomena: z.napomena ?? ''
     });
   }
 

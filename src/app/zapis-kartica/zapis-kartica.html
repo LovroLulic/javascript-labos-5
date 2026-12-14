@@ -6,6 +6,9 @@
         <span class="badge text-bg-success">vegetarijanski</span>
       }
     </h5>
+    @if (zapis().napomena) {
+  <p class="card-text"><strong>Napomena:</strong> {{ zapis().napomena }}</p>
+}
     <p class="card-text"><strong>Sastojci:</strong> {{ zapis().sastojci }}</p>
     <p class="card-text"><strong>Vrijeme pripreme:</strong> {{ zapis().vrijeme | trajanje }}</p>
     <p class="card-text text-muted">Autor: {{ zapis().korisnik }}</p>
